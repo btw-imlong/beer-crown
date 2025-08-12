@@ -1,14 +1,11 @@
-import React, { useState } from "react";
+import  { useState } from "react";
 import {
   Beer,
-  Users,
   Clock,
-  Trophy,
   Star,
   MapPin,
   Calendar,
   ChevronRight,
-  CheckCircle2,
   Menu,
   X,
 } from "lucide-react";
@@ -228,8 +225,6 @@ function App() {
                 onClick={() => setCurrentView("home")}
                 className="flex items-center space-x-2 hover:text-amber-200 transition-colors"
               >
-                <Beer size={28} />
-                <span className="font-bold text-lg">CBC Crown 2025</span>
               </button>
               <div className="text-right">
                 <div className="text-sm font-medium">
@@ -385,85 +380,77 @@ function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 to-orange-50">
       {/* Mobile-First Navigation */}
-      <nav className="bg-gradient-to-r from-amber-600 to-orange-600 text-white sticky top-0 z-50 shadow-xl">
-        <div className="px-4 py-4">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center space-x-3">
-              <Beer size={32} className="text-amber-200" />
-              <div>
-                <div className="text-xl font-bold">CBC Crown 2025</div>
-                <div className="text-xs text-amber-200">
-                  Craft Beer Competition
-                </div>
-              </div>
-            </div>
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 hover:bg-white/10 rounded-lg transition-colors md:hidden"
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-            <div className="hidden md:flex space-x-6">
-              <button
-                onClick={() => scrollToSection("home")}
-                className="hover:text-amber-200 transition-colors"
-              >
-                Home
-              </button>
-              <button
-                onClick={() => scrollToSection("breweries")}
-                className="hover:text-amber-200 transition-colors"
-              >
-                Breweries
-              </button>
-              <button
-                onClick={() => scrollToSection("schedule")}
-                className="hover:text-amber-200 transition-colors"
-              >
-                Schedule
-              </button>
-              <button
-                onClick={() => scrollToSection("awards")}
-                className="hover:text-amber-200 transition-colors"
-              >
-                Awards
-              </button>
-            </div>
-          </div>
+      <nav className="bg-white text-amber-800 sticky top-0 z-50 shadow-md border-b border-amber-200">
+  <div className="px-4 py-3">
+    <div className="flex justify-between items-center">
 
-          {/* Mobile Menu */}
-          {mobileMenuOpen && (
-            <div className="mt-4 pb-4 border-t border-white/20 md:hidden">
-              <div className="flex flex-col space-y-3 pt-4">
-                <button
-                  onClick={() => scrollToSection("home")}
-                  className="text-left hover:text-amber-200 transition-colors"
-                >
-                  🏠 Home
-                </button>
-                <button
-                  onClick={() => scrollToSection("breweries")}
-                  className="text-left hover:text-amber-200 transition-colors"
-                >
-                  🍺 Breweries
-                </button>
-                <button
-                  onClick={() => scrollToSection("schedule")}
-                  className="text-left hover:text-amber-200 transition-colors"
-                >
-                  ⏰ Schedule
-                </button>
-                <button
-                  onClick={() => scrollToSection("awards")}
-                  className="text-left hover:text-amber-200 transition-colors"
-                >
-                  🏆 Award
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      </nav>
+      {/* Logo */}
+      <button
+        onClick={() => scrollToSection("home")}
+        className="flex items-center space-x-3"
+      >
+        <img
+          src="src/img/Screenshot_from_2025-08-12_13-57-53-removebg-preview.png"
+          alt="Festival Logo"
+          className="w-48 object-contain"
+        />
+      </button>
+
+      {/* Mobile Menu Button */}
+      <button
+        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        className="p-2 rounded-lg transition-colors hover:bg-amber-100 md:hidden"
+      >
+        {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
+
+      {/* Desktop Menu */}
+      <div className="hidden md:flex items-center space-x-6 font-bold">
+        {[
+          { id: "home", label: "Home" },
+          { id: "breweries", label: "Breweries" },
+          { id: "schedule", label: "Schedule" },
+          { id: "awards", label: "Awards" },
+        ].map(({ id, label }) => (
+          <button
+            key={id}
+            onClick={() => scrollToSection(id)}
+            className="hover:text-amber-500 transition-colors border-b-2 border-transparent hover:border-amber-500 pb-1"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    {/* Mobile Menu */}
+    {mobileMenuOpen && (
+ <div className="mt-4 pb-4 border-t border-amber-200 md:hidden">
+ <div className="flex flex-col pt-2 font-medium divide-y divide-amber-100 rounded-lg overflow-hidden shadow-sm bg-white">
+   {[
+     { id: "home", label: "Home" },
+     { id: "breweries", label: "Breweries" },
+     { id: "schedule", label: "Schedule" },
+     { id: "awards", label: "Awards" },
+   ].map(({ id, label }) => (
+     <button
+       key={id}
+       onClick={() => scrollToSection(id)}
+       className="flex items-center gap-2 px-4 py-3 text-lg hover:bg-amber-50 hover:text-amber-600 transition-colors"
+     >
+       {label}
+     </button>
+   ))}
+ </div>
+</div>
+
+  
+    )}
+  </div>
+</nav>
+
+
+
 
       {/* Hero Section - Mobile Optimized */}
       <section id="home" className="relative py-12 md:py-20 overflow-hidden">
@@ -505,7 +492,7 @@ function App() {
           {/* Main CTA */}
           <div className="bg-white/10 backdrop-blur-md rounded-3xl p-6 md:p-8 mb-8 border border-white/20 max-w-2xl mx-auto">
             <p className="text-xl text-white mb-6 leading-relaxed">
-              🍺 Judge 11 amazing craft beers from Cambodia's finest breweries
+              Judge 11 amazing craft beers from Cambodia's finest breweries
               and help choose the People's Choice Award winner!
             </p>
 
@@ -520,7 +507,7 @@ function App() {
               </div>
             </button>
 
-            <p className="text-amber-200 mt-4 text-lg">
+            <p className="text-white mt-4 text-lg">
               ⭐ Rate all 11 beers • 📱 Mobile optimized • 🏆 People's Choice
               Award
             </p>
@@ -601,8 +588,12 @@ function App() {
 
                 {/* Brewery Info */}
                 <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-amber-500 to-orange-500 rounded-full flex items-center justify-center mr-4">
-                    <Beer className="text-white" size={24} />
+                  <div className="w-12 h-12  rounded-full flex items-center justify-center mr-4">
+                  <img
+          src="src/img/logooo.png"
+          alt="Festival Logo"
+          className="w-48 object-contain"
+        />
                   </div>
                   <h3 className="text-xl font-bold text-amber-800">
                     {brewery.name}
@@ -620,19 +611,15 @@ function App() {
       {/* Schedule Section */}
       <section
         id="schedule"
-        className="py-12 md:py-20 bg-gradient-to-br from-amber-600 to-orange-600 relative overflow-hidden"
+        className="py-12 md:py-20 relative overflow-hidden"
       >
         <div className="absolute inset-0 z-0">
-          <img
-            src="https://images.pexels.com/photos/1552630/pexels-photo-1552630.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop"
-            alt="Beer tasting background"
-            className="w-full h-full object-cover opacity-20"
-          />
+     
         </div>
 
         <div className="relative z-10 px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-5xl font-bold text-white mb-4 drop-shadow-xl">
+            <h2 className="text-3xl md:text-5xl font-bold text-amber-800 mb-4 drop-shadow-xl">
               ⏰ Event Schedule
             </h2>
             <div className="w-20 h-1 bg-gradient-to-r from-amber-300 to-orange-300 mx-auto rounded-full"></div>
@@ -748,22 +735,25 @@ function App() {
       </div>
 
       {/* Footer */}
-      <footer className="bg-gradient-to-r from-amber-800 to-orange-800 text-white py-12">
+      <footer className=" text-amber-800 py-12">
         <div className="px-4 text-center">
           <div className="mb-6">
             <div className="flex items-center justify-center space-x-3 mb-4">
-              <Beer size={32} className="text-amber-300" />
-              <h3 className="text-2xl font-bold">CBC Crown 2025</h3>
+            <img
+          src="src/img/Screenshot_from_2025-08-12_13-57-53-removebg-preview.png"
+          alt="Festival Logo"
+          className="w-48 object-contain"
+        />
             </div>
             <p className="text-xl font-semibold mb-2">Organized by CBAC</p>
             <p className="text-lg">Cambodian Craft Beer Association</p>
-            <p className="text-amber-200 mt-2">
+            <p className="text-amber-800 mt-2">
               Botanico Craft Beer Garden, Street 29, Phnom Penh
             </p>
           </div>
 
           <div className="border-t border-white/20 pt-6">
-            <p className="text-amber-200">
+            <p className="text-amber-800">
               © 2025 Cambodian Craft Beer Association. Celebrating Cambodia's
               finest craft beers.
             </p>
